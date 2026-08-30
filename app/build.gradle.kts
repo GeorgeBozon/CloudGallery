@@ -60,12 +60,15 @@ kotlin {
 }
 
 dependencies {
+    //internal
     implementation(projects.network.networkImpl)
     implementation(projects.core.navigation.navigationApi)
     implementation(projects.core.navigation.navigationImpl)
     implementation(projects.core.ui)
     implementation(projects.features.login.loginImpl)
     implementation(projects.features.login.loginApi)
+    implementation(projects.features.main.mainApi)
+    implementation(projects.features.main.mainImpl)
 
     //navigation
     implementation(libs.bundles.navigation3)
@@ -77,6 +80,7 @@ dependencies {
     implementation(libs.bundles.compose.core)
     implementation(libs.bundles.compose.debug)
 
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
