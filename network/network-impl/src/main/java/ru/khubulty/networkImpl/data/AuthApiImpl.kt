@@ -28,7 +28,7 @@ class AuthApiImpl @Inject constructor(private val auth: Auth, private val mapper
     }
 
 
-    override suspend fun signIn(email: String, password: String) {
+    override suspend fun logIn(email: String, password: String) {
         auth.signInWith(Email) {
             this.email = email
             this.password = password

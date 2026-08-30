@@ -3,14 +3,13 @@ package ru.khubulty.authApi
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-@Serializable
 sealed interface LoginDestination: NavKey {
     @Serializable
-    object WelcomeScreen: LoginDestination
+    object Welcome: LoginDestination
 
     @Serializable
-    object SighUpScreen: LoginDestination
+    object SighUp: LoginDestination
 
     @Serializable
-    object LogInScreen: LoginDestination
+    object LogIn: LoginDestination
 }

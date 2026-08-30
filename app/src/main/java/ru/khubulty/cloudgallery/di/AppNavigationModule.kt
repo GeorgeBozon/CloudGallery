@@ -14,5 +14,5 @@ internal object AppNavigationModule {
 
     @Provides
     @InitialDestination
-    fun provideInitialDestination(): NavKey = LoginDestination.WelcomeScreen
+    fun provideInitialDestination(): NavKey = LoginDestination.Welcome
 }

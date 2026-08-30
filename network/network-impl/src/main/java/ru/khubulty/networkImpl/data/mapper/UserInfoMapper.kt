@@ -10,7 +10,7 @@ class UserInfoMapper @Inject constructor() {
         id = authUserInfo.id,
         email = authUserInfo.email,
         createdAt = authUserInfo.createdAt?.let {
-            Instant.fromEpochSeconds(it.toEpochMilliseconds())
+            Instant.fromEpochMilliseconds(it.toEpochMilliseconds())
         },
         phone = authUserInfo.phone
     )

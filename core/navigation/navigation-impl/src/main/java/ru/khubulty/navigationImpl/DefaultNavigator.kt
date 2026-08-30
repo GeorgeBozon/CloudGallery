@@ -2,27 +2,56 @@ package ru.khubulty.navigationImpl
 
 import androidx.navigation3.runtime.NavKey
 import ru.khubulty.navigationApi.Navigator
-import javax.inject.Inject
 
-internal class DefaultNavigator @Inject constructor(@InitialDestination startDestination: NavKey) :
-    Navigator {
-    private val _backStack = mutableListOf(startDestination)
-    override val backStack: List<NavKey> get() = _backStack
+internal class DefaultNavigator(
+    private val navigationState: MainNavigationState,
+    private val loginNavigationState: LoginNavigationState,
+    private val isLogIn: () -> Boolean,
+    private val isLoginDestination: (NavKey) -> Boolean,
+    private val isMainDestination: (NavKey) -> Boolean,
+) : Navigator {
+
     override fun navigate(destination: NavKey) {
-        _backStack.add(destination)
+        when {
+            isLogIn() && isMainDestination(destination) -> {
+                if (destination in navigationState.backStacks.keys) {
+                    navigationState.topLevelRoute = destination
+                } else {
+                    navigationState.backStacks[navigationState.topLevelRoute]?.add(destination)
+                }
+            }
+
+            !isLogIn() && isLoginDestination(destination) -> {
+                loginNavigationState.backStack.add(destination)
+            }
+        }
     }
 
     override fun replace(destination: NavKey) {
-        _backStack.removeLastOrNull()
-        _backStack.add(destination)
+        if (isLoginDestination(destination) && loginNavigationState.backStack.size > 1) {
+            loginNavigationState.backStack.apply {
+                removeLastOrNull()
+                add(destination)
+            }
+        }
     }
+
 
     override fun goBack() {
-        if (_backStack.size > 1) _backStack.removeLastOrNull()
-    }
+        if (isLogIn()) {
+            val currentStack = navigationState.backStacks[navigationState.topLevelRoute]
+                ?: error("Stack for ${navigationState.topLevelRoute} not found")
 
-    override fun replaceAll(destination: NavKey) {
-        _backStack.clear()
-        _backStack.add(destination)
+            when {
+                currentStack.size > 1 -> currentStack.removeLastOrNull()
+
+                navigationState.topLevelRoute != navigationState.startRoute -> navigationState.topLevelRoute =
+                    navigationState.startRoute
+
+                else -> Unit
+            }
+        } else {
+            if (loginNavigationState.backStack.size > 1) loginNavigationState.backStack.removeLastOrNull()
+        }
     }
 }

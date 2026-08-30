@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="144dp"
+    android:viewportWidth="180"
+    android:viewportHeight="144">
+
+    <!-- Photo tile -->
+    <path
+        android:pathData="M17,5H144C150.627,5 156,10.373 156,17V103C156,109.627 150.627,115 144,115H17C10.373,115 5,109.627 5,103V17C5,10.373 10.373,5 17,5Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#394240"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round" />
+
+    <group>
+        <clip-path
+            android:pathData="M17,8H144C148.971,8 153,12.029 153,17V103C153,107.971 148.971,112 144,112H17C12.029,112 8,107.971 8,103V17C8,12.029 12.029,8 17,8Z" />
+
+        <!-- Sun -->
+        <path
+            android:pathData="M43,26C50.732,26 57,32.268 57,40C57,47.732 50.732,54 43,54C35.268,54 29,47.732 29,40C29,32.268 35.268,26 43,26Z"
+            android:fillColor="#F9EBB2"
+            android:strokeColor="#394240"
+            android:strokeWidth="6" />
+
+        <!-- Rear mountain -->
+        <path
+            android:pathData="M58,115L118,52C122,48 127,48 131,52L169,92V123H58V115Z"
+            android:fillColor="#45AAB8"
+            android:strokeColor="#394240"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
+
+        <!-- Front mountain -->
+        <path
+            android:pathData="M0,115L58,65C62,61 67,61 71,65L120,110V123H0V115Z"
+            android:fillColor="#5BBAC5"
+            android:strokeColor="#394240"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
+    </group>
+
+    <!-- Photo frame above clipped contents -->
+    <path
+        android:pathData="M17,5H144C150.627,5 156,10.373 156,17V103C156,109.627 150.627,115 144,115H17C10.373,115 5,109.627 5,103V17C5,10.373 10.373,5 17,5Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#394240"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round" />
+
+    <!-- Upload cloud -->
+    <path
+        android:pathData="M117.92,139.34H155.74C166.28,139.34 174.96,131.28 174.96,120.74C174.96,112.06 169.38,105.24 161.32,102.76C158.84,90.98 148.92,82.3 136.52,82.3C124.74,82.3 114.82,90.36 112.34,101.52C104.28,103.38 98.08,110.82 98.08,120.12C98.08,130.66 106.76,139.34 117.92,139.34Z"
+        android:fillColor="#45AAB8"
+        android:strokeColor="#394240"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Upload arrow -->
+    <path
+        android:pathData="M136.52,127.56V107.72M127.84,116.4L136.52,107.72L145.2,116.4"
+        android:fillColor="#00000000"
+        android:strokeColor="#394240"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -11,6 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
+        minSdk = 24
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -41,6 +42,7 @@ dependencies {
     implementation(projects.features.login.loginApi)
     implementation(projects.network.networkApi)
     implementation(projects.core.ui)
+    implementation(projects.core.mvi)
     implementation(projects.core.navigation.navigationApi)
 
     implementation(libs.androidx.core.ktx)
